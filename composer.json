@@ -37,6 +37,7 @@
         "ext-xsl": "*",
         "ext-zip": "*",
         "lib-libxml": "*",
+        "aws/aws-crt-php": "^1.2.7",
         "colinmollenhour/cache-backend-file": "^1.4",
         "colinmollenhour/cache-backend-redis": "^1.16",
         "colinmollenhour/credis": "^1.15",
@@ -413,4 +414,3 @@
         }
     }
 }
-
