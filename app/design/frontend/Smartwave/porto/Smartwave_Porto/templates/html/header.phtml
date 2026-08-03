@@ -64,7 +64,7 @@
           <div class="main-panel-inner">
               <div class="panel wrapper">
                 <div class="header-left">
-                  <?php echo $block->escapeHtml($header2_text);?>
+                  <?php echo $header2_text;?>
                 </div>
                 <div class="header-right">
                   <div class="panel header show-icon-tablet">
@@ -113,7 +113,7 @@
           <div class="main-panel-inner">
               <div class="panel wrapper">
                 <div class="header-left">
-                  <?php echo $block->escapeHtml($header2_text);?>
+                  <?php echo $header2_text;?>
                 </div>
                 <div class="header-right">
                   <div class="panel header show-icon-tablet">
@@ -1315,7 +1315,7 @@
         <div class="main-panel-inner">
             <div class="panel wrapper">
               <div class="header-left">
-                <?php echo $block->escapeHtml($this->getConfig('porto_settings/header/header22_text') ? $this->getConfig('porto_settings/header/header22_text') : '');?>
+                <?php echo ($this->getConfig('porto_settings/header/header22_text') ? $this->getConfig('porto_settings/header/header22_text') : '');?>
               </div>
               <div class="header-right">
                 <div class="panel header">
@@ -1439,7 +1439,7 @@
           <div class="main-panel-inner">
               <div class="panel wrapper">
                 <div class="header-left">
-                  <?php echo $block->escapeHtml($this->getConfig('porto_settings/header/header23_text')); ?>
+                  <?php echo $this->getConfig('porto_settings/header/header23_text'); ?>
                 </div>
                 <div class="header-right">
                   <div class="panel header">
