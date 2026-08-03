@@ -1,0 +1,82 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: magento_app
+    restart: always
+    ports:
+      - "${APP_PORT}:80"
+      - "9004:9003"
+    volumes:
+      - ../:/var/www/html
+    environment:
+      - PHP_IDE_CONFIG=serverName=Docker
+      - MAGE_MODE=developer
+    depends_on:
+      - db
+      - opensearch
+      - redis
+    networks:
+      - magento_net
+
+  db:
+    image: mariadb:10.6
+    restart: always
+    container_name: magento_db
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - magento_net
+
+  opensearch:
+    image: opensearchproject/opensearch:2.12.0
+    container_name: magento_opensearch
+    environment:
+      - discovery.type=single-node
+      - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+      - DISABLE_SECURITY_PLUGIN=true
+    ports:
+      - "9200:9200"
+      - "9600:9600"
+    networks:
+      - magento_net
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: magento_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - magento_net
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    restart: always
+    container_name: magento_pma
+    ports:
+      - "${PMA_PORT}:80"
+    environment:
+      PMA_HOST: magento_db
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      UPLOAD_LIMIT: 10G
+      MEMORY_LIMIT: 12G
+    depends_on:
+      - db
+    networks:
+      - magento_net
+
+volumes:
+  db_data:
+
+
+networks:
+  magento_net:
+    driver: bridge
