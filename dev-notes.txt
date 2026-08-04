@@ -6,3 +6,13 @@ Username: admin
 Password: Admin123$
 
 -----------------------------------------------------------------
+
+sudo docker exec -it magento_app rm -rf pub/static/frontend/*
+sudo docker exec -it magento_app rm -rf var/view_preprocessed/*
+sudo docker exec -it magento_app php bin/magento indexer:reindex
+sudo docker exec -it magento_app php bin/magento cache:clean
+sudo docker exec -it magento_app php bin/magento cache:flush
+sudo docker exec -it magento_app php bin/magento cache:clean
+
+
+-----------------------------------------------------------------
