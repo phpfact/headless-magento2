@@ -7,12 +7,19 @@ Password: Admin123$
 
 -----------------------------------------------------------------
 
-sudo docker exec -it magento_app rm -rf pub/static/frontend/*
+#Regenerate generated code:
+sudo docker exec -it magento_app rm -rf generated/*
+sudo docker exec -it magento_app rm -rf var/cache/*
+sudo docker exec -it magento_app rm -rf var/page_cache/*
 sudo docker exec -it magento_app rm -rf var/view_preprocessed/*
-sudo docker exec -it magento_app php bin/magento indexer:reindex
+sudo docker exec -it magento_app php bin/magento setup:di:compile
+sudo docker exec -it magento_app php bin/magento cache:clean
+
+
+
+#Cache Clear:
 sudo docker exec -it magento_app php bin/magento cache:clean
 sudo docker exec -it magento_app php bin/magento cache:flush
-sudo docker exec -it magento_app php bin/magento cache:clean
 
 
 -----------------------------------------------------------------
