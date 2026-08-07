@@ -58,14 +58,19 @@ class Generator
 
         try {
             $block = $this->_layoutManager->createBlock('Smartwave\Porto\Block\Template')->setData('area','frontend')->setTemplate($str4)->toHtml();
-            if(!file_exists($this->_cssconfigData->getCssConfigDir())) {
-                @mkdir($this->_cssconfigData->getCssConfigDir(), 0777);
+            $dir = $this->_cssconfigData->getCssConfigDir();
+            if(!file_exists($dir)) {
+                @mkdir($dir, 0777, true);
             }
             $file = @fopen($str3,"w+");
-            @flock($file, LOCK_EX);
-            @fwrite($file,$block);
-            @flock($file, LOCK_UN);
-            @fclose($file);
+            if ($file !== false) {
+                @flock($file, LOCK_EX);
+                @fwrite($file,$block);
+                @flock($file, LOCK_UN);
+                @fclose($file);
+            } else {
+                throw new \Exception( __("Unable to open CSS file for writing: ".$str3) );
+            }
             if(empty($block)) {
                 throw new \Exception( __("Template file is empty or doesn't exist: ".$str4) );
             }

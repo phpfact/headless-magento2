@@ -189,10 +189,6 @@ class Demo extends \Magento\Config\Block\System\Config\Form\Field
 
         $after_html = "";
         $button_class = "";
-        if(!$this->_helper->checkPurchaseCode()) {
-            $button_class = "disabled";
-            $after_html = '<em style="color:#f00;font-size:10px;line-height:1;">Activation is required.</em>';
-        }
         $this->addData(
             [
                 'button_label' => __($buttonLabel),

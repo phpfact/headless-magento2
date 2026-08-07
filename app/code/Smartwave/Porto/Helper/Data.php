@@ -96,10 +96,22 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
     public function isLocalhost() {
         $whitelist = array(
             '127.0.0.1',
-            '::1'
+            '::1',
+            '172.17.0.1',
+            '172.18.0.1',
+            '172.19.0.1',
+            '172.20.0.1',
+            '172.29.0.1',
+            '10.42.0.43'
         );
 
-        return in_array($_SERVER['REMOTE_ADDR'], $whitelist);
+        $remote_addr = isset($_SERVER['REMOTE_ADDR']) ? $_SERVER['REMOTE_ADDR'] : '';
+
+        if (in_array($remote_addr, $whitelist) || strpos($remote_addr, '172.') === 0 || strpos($remote_addr, '192.168.') === 0 || strpos($remote_addr, '10.') === 0) {
+            return true;
+        }
+
+        return false;
     }
     public function isAdmin() {
         $om = \Magento\Framework\App\ObjectManager::getInstance();
