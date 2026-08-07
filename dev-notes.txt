@@ -70,3 +70,9 @@ app/code/Smartwave/Porto/Helper/Data.php
 
 
 ----------------
+
+
+app/code/Smartwave/Porto/Observer/SavePortoLicense.php
+
+
+---------------------
