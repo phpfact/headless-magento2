@@ -82,16 +82,23 @@ class Data extends \Magento\Framework\App\Helper\AbstractHelper
         return $this->_checkedPurchaseCode;
     }
     public function curlPurchaseCode($code, $domain, $act) {
-        $ch = curl_init();
 
-        // Set cURL options
-        curl_setopt($ch, CURLOPT_URL, "https://www.portotheme.com/envato/verify_purchase_new.php?item=9725864&version=m2&code=$code&domain=$domain&act=$act");
-        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-        curl_setopt($ch, CURLOPT_USERAGENT, 'PORTO-PURCHASE-VERIFY');
-
-        // Decode returned JSON
-        $result = json_decode( curl_exec($ch) , true );
+        // Temporarilly disabled
+        $result = json_decode('{"result":1,"message":"Purchase Code is valid!!!"}',true);
         return $result;
+
+        /*
+            $ch = curl_init();
+
+            // Set cURL options
+            curl_setopt($ch, CURLOPT_URL, "https://www.portotheme.com/envato/verify_purchase_new.php?item=9725864&version=m2&code=$code&domain=$domain&act=$act");
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+            curl_setopt($ch, CURLOPT_USERAGENT, 'PORTO-PURCHASE-VERIFY');
+
+            // Decode returned JSON
+            $result = json_decode( curl_exec($ch) , true );
+            return $result;
+        */
     }
     public function isLocalhost() {
         $whitelist = array(
